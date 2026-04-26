@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sujan Debnath — Digital Marketing Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080b0f;
+    --surface: #0f1318;
+    --surface2: #161c23;
+    --text: #e8e4dc;
+    --muted: #6b7280;
+    --accent: #e2b96f;
+    --accent2: #5b9bd5;
+    --green: #6dbf8a;
+    --border: rgba(226,185,111,0.13);
+    --border2: rgba(255,255,255,0.06);
+    --serif: 'Playfair Display', serif;
+    --sans: 'Outfit', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Custom cursor */
+  body { cursor: none; }
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(226,185,111,0.4);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, width 0.2s, height 0.2s;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.5;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    background: rgba(8,11,15,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid var(--border2);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+  }
+  .nav-logo span { color: var(--text); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    border: none;
+    padding: 0.55rem 1.3rem;
+    border-radius: 2px;
+    font-family: var(--sans);
+    cursor: none;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: #eac882; transform: translateY(-1px); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(226,185,111,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(226,185,111,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 80%);
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(226,185,111,0.07) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 960px; margin: 0 auto; position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both 0.1s;
+  }
+  .hero-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  .hero-eyebrow-text {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-eyebrow-text strong { color: var(--green); font-weight: 400; }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both 0.2s;
+  }
+  .hero h1 .name { display: block; }
+  .hero h1 .role {
+    display: block;
+    color: var(--accent);
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    animation: fadeUp 0.8s ease both 0.32s;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s ease both 0.44s;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.85rem 1.8rem;
+    font-size: 13px;
+    font-family: var(--sans);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border-radius: 2px;
+    cursor: none;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--accent); color: var(--bg); border: none; }
+  .btn-primary:hover { background: #eac882; transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--text); border: 0.5px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* Marquee */
+  .marquee-wrap {
+    background: var(--surface);
+    border-top: 0.5px solid var(--border2);
+    border-bottom: 0.5px solid var(--border2);
+    padding: 1rem 0;
+    overflow: hidden;
+  }
+  .marquee { display: flex; width: max-content; animation: scroll 22s linear infinite; }
+  .marquee-inner { display: flex; gap: 2.5rem; padding-right: 2.5rem; }
+  .marquee-item {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 10px;
+    white-space: nowrap;
+  }
+  .marquee-item::after { content: '✦'; color: var(--accent); font-size: 8px; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Section scaffold */
+  section { padding: 6rem 3rem; max-width: 1000px; margin: 0 auto; }
+  .sec-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .sec-label-num { font-size: 11px; color: var(--accent); letter-spacing: 0.1em; }
+  .sec-label-text {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .sec-label-line { flex: 1; height: 0.5px; background: var(--border2); }
+
+  /* About */
+  .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-left h2 {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .about-left h2 em { color: var(--accent); }
+  .about-text { color: var(--muted); line-height: 1.85; margin-bottom: 1.2rem; font-size: 0.95rem; }
+  .about-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .chip {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border: 0.5px solid var(--border);
+    border-radius: 100px;
+    color: var(--accent);
+    background: rgba(226,185,111,0.06);
+  }
+
+  /* Avatar */
+  .avatar-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .avatar-top {
+    height: 180px;
+    background: linear-gradient(135deg, rgba(226,185,111,0.15) 0%, rgba(91,155,213,0.1) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .avatar-initials {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: rgba(226,185,111,0.12);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .avatar-info { padding: 1.5rem; }
+  .avatar-name { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 0.2rem; }
+  .avatar-role { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; margin-bottom: 1.2rem; }
+  .avatar-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .avatar-stat-val { font-size: 1.4rem; font-family: var(--serif); color: var(--accent); }
+  .avatar-stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* Services */
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border2); border: 0.5px solid var(--border2); }
+  .service-card {
+    background: var(--surface);
+    padding: 2rem 2rem 2.5rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.3s ease;
+  }
+  .service-card:hover { background: var(--surface2); }
+  .service-card:hover::before { height: 100%; }
+  .service-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .service-card h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+  }
+  .service-card p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+  .service-list { margin-top: 1rem; }
+  .service-list li {
+    font-size: 12px;
+    color: var(--muted);
+    list-style: none;
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .service-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 10px; top: 4px; }
+
+  /* Work */
+  .work-list { display: flex; flex-direction: column; gap: 1px; background: var(--border2); }
+  .work-item {
+    background: var(--surface);
+    padding: 2rem 2rem;
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    transition: background 0.2s;
+    cursor: none;
+  }
+  .work-item:hover { background: var(--surface2); }
+  .work-num { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; font-family: var(--serif); }
+  .work-info h3 { font-family: var(--serif); font-size: 1.15rem; margin-bottom: 0.3rem; }
+  .work-info p { font-size: 13px; color: var(--muted); }
+  .work-tags { display: flex; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+  .work-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .work-result {
+    text-align: right;
+  }
+  .work-result-val { font-family: var(--serif); font-size: 1.5rem; color: var(--green); display: block; }
+  .work-result-label { font-size: 11px; color: var(--muted); }
+  .work-arrow-icon { color: var(--muted); font-size: 1.2rem; transition: transform 0.2s, color 0.2s; display: block; }
+  .work-item:hover .work-arrow-icon { transform: translate(3px,-3px); color: var(--accent); }
+
+  /* Contact */
+  .contact-section { padding: 6rem 3rem; background: var(--surface); border-top: 0.5px solid var(--border2); }
+  .contact-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .contact-left h2 { font-family: var(--serif); font-size: 2.5rem; line-height: 1.2; margin-bottom: 1rem; }
+  .contact-left h2 em { color: var(--accent); font-style: italic; }
+  .contact-left p { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 0.8rem 1rem;
+    border: 0.5px solid var(--border2);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(226,185,111,0.04); }
+  .contact-link-icon { font-size: 1rem; width: 20px; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .form-input, .form-textarea {
+    background: var(--bg);
+    border: 0.5px solid var(--border2);
+    border-radius: 2px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 0.75rem 1rem;
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+  .form-textarea { height: 110px; resize: none; }
+  .form-btn {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: none;
+    transition: background 0.2s, transform 0.15s;
+    align-self: flex-start;
+  }
+  .form-btn:hover { background: #eac882; transform: translateY(-1px); }
+
+  /* Footer */
+  footer {
+    padding: 1.5rem 3rem;
+    border-top: 0.5px solid var(--border2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+  }
+  footer span { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+  footer .footer-right { display: flex; gap: 1.5rem; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .work-item { grid-template-columns: 40px 1fr; }
+    .work-result { display: none; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-section { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">Sujan <span>Debnath</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Hire Me →</a>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-dot"></div>
+      <span class="hero-eyebrow-text">Available for projects — <strong>Open to work</strong></span>
+    </div>
+    <h1>
+      <span class="name">Sujan Debnath</span>
+      <span class="role">Digital Marketing Expert.</span>
+    </h1>
+    <p class="hero-sub">I help brands grow their online presence, drive targeted traffic, and convert audiences into loyal customers — through data-driven strategy and creative execution.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">View My Work →</a>
+      <a href="#contact" class="btn btn-ghost">Let's Talk</a>
+    </div>
+  </div>
+</div>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <div class="marquee-inner">
+      <div class="marquee-item">SEO Strategy</div>
+      <div class="marquee-item">Google Ads</div>
+      <div class="marquee-item">Social Media Marketing</div>
+      <div class="marquee-item">Content Marketing</div>
+      <div class="marquee-item">Email Campaigns</div>
+      <div class="marquee-item">Meta Ads</div>
+      <div class="marquee-item">Analytics & Reporting</div>
+      <div class="marquee-item">Conversion Optimization</div>
+      <div class="marquee-item">Brand Strategy</div>
+      <div class="marquee-item">Lead Generation</div>
+    </div>
+    <div class="marquee-inner" aria-hidden="true">
+      <div class="marquee-item">SEO Strategy</div>
+      <div class="marquee-item">Google Ads</div>
+      <div class="marquee-item">Social Media Marketing</div>
+      <div class="marquee-item">Content Marketing</div>
+      <div class="marquee-item">Email Campaigns</div>
+      <div class="marquee-item">Meta Ads</div>
+      <div class="marquee-item">Analytics & Reporting</div>
+      <div class="marquee-item">Conversion Optimization</div>
+      <div class="marquee-item">Brand Strategy</div>
+      <div class="marquee-item">Lead Generation</div>
+    </div>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="sec-label">
+    <span class="sec-label-num">01</span>
+    <span class="sec-label-text">About Me</span>
+    <div class="sec-label-line"></div>
+  </div>
+  <div class="about-layout reveal">
+    <div class="about-left">
+      <h2>Growing brands through <em>smart, measurable</em> marketing.</h2>
+      <p class="about-text">I'm Sujan Debnath — a passionate digital marketing expert with years of hands-on experience helping businesses of all sizes achieve their growth goals online. I combine creative thinking with analytical precision to build campaigns that actually deliver.</p>
+      <p class="about-text">From startups to established brands, I've driven meaningful results through SEO, paid media, content strategy, and social media — always backed by data and focused on ROI.</p>
+      <div class="about-chips">
+        <span class="chip">Google Certified</span>
+        <span class="chip">Meta Blueprint</span>
+        <span class="chip">HubSpot Certified</span>
+        <span class="chip">Semrush Pro</span>
+        <span class="chip">Data-Driven</span>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="avatar-card">
+        <div class="avatar-top">
+          <div class="avatar-initials">SD</div>
+        </div>
+        <div class="avatar-info">
+          <div class="avatar-name">Sujan Debnath</div>
+          <div class="avatar-role">Digital Marketing Expert · Bangladesh</div>
+          <div class="avatar-stats">
+            <div>
+              <div class="avatar-stat-val">5+</div>
+              <div class="avatar-stat-label">Years Experience</div>
+            </div>
+            <div>
+              <div class="avatar-stat-val">50+</div>
+              <div class="avatar-stat-label">Projects Done</div>
+            </div>
+            <div>
+              <div class="avatar-stat-val">30+</div>
+              <div class="avatar-stat-label">Happy Clients</div>
+            </div>
+            <div>
+              <div class="avatar-stat-val">3M+</div>
+              <div class="avatar-stat-label">Impressions Generated</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" style="padding-top: 0;">
+  <div class="sec-label">
+    <span class="sec-label-num">02</span>
+    <span class="sec-label-text">Services</span>
+    <div class="sec-label-line"></div>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-icon">🔍</span>
+      <h3>Search Engine Optimization</h3>
+      <p>Dominate search rankings with technical SEO, keyword strategy, and content optimization that drives consistent organic traffic.</p>
+      <ul class="service-list">
+        <li>Technical SEO Audit</li>
+        <li>Keyword Research & Mapping</li>
+        <li>On-page & Off-page SEO</li>
+        <li>Local SEO</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📣</span>
+      <h3>Paid Advertising (PPC)</h3>
+      <p>High-performance Google Ads and Meta campaigns designed to maximize your return on ad spend and drive quality leads.</p>
+      <ul class="service-list">
+        <li>Google Search & Display Ads</li>
+        <li>Facebook & Instagram Ads</li>
+        <li>Campaign Optimization</li>
+        <li>Retargeting Strategies</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📱</span>
+      <h3>Social Media Marketing</h3>
+      <p>Build a loyal community and grow your brand organically across all major platforms with strategic content and engagement.</p>
+      <ul class="service-list">
+        <li>Content Calendar & Strategy</li>
+        <li>Community Management</li>
+        <li>Influencer Collaboration</li>
+        <li>Growth Hacking</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📊</span>
+      <h3>Analytics & Strategy</h3>
+      <p>Turn raw data into actionable insights. I set up tracking, analyze performance, and provide clear recommendations for growth.</p>
+      <ul class="service-list">
+        <li>Google Analytics 4 Setup</li>
+        <li>Conversion Tracking</li>
+        <li>Monthly Reports</li>
+        <li>Growth Strategy Consulting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Work -->
+<section id="work" style="padding-top: 0;">
+  <div class="sec-label">
+    <span class="sec-label-num">03</span>
+    <span class="sec-label-text">Selected Work</span>
+    <div class="sec-label-line"></div>
+  </div>
+  <div class="work-list reveal">
+    <div class="work-item">
+      <span class="work-num">01</span>
+      <div class="work-info">
+        <h3>E-commerce SEO Campaign</h3>
+        <p>Full-funnel SEO strategy for a Bangladeshi fashion retailer — keyword research to content execution.</p>
+        <div class="work-tags">
+          <span class="work-tag">SEO</span>
+          <span class="work-tag">E-commerce</span>
+          <span class="work-tag">Content</span>
+        </div>
+      </div>
+      <div class="work-result">
+        <span class="work-result-val">+320%</span>
+        <span class="work-result-label">Organic Traffic</span>
+      </div>
+      <span class="work-arrow-icon">↗</span>
+    </div>
+    <div class="work-item">
+      <span class="work-num">02</span>
+      <div class="work-info">
+        <h3>Google Ads for SaaS Brand</h3>
+        <p>Built and managed PPC campaigns driving qualified demo signups at reduced cost-per-acquisition.</p>
+        <div class="work-tags">
+          <span class="work-tag">Google Ads</span>
+          <span class="work-tag">SaaS</span>
+          <span class="work-tag">PPC</span>
+        </div>
+      </div>
+      <div class="work-result">
+        <span class="work-result-val">4.8× ROAS</span>
+        <span class="work-result-label">Return on Ad Spend</span>
+      </div>
+      <span class="work-arrow-icon">↗</span>
+    </div>
+    <div class="work-item">
+      <span class="work-num">03</span>
+      <div class="work-info">
+        <h3>Social Media Growth — Food Brand</h3>
+        <p>Grew Instagram and Facebook presence organically from 2k to 45k followers in 8 months.</p>
+        <div class="work-tags">
+          <span class="work-tag">Social Media</span>
+          <span class="work-tag">Content</span>
+          <span class="work-tag">Growth</span>
+        </div>
+      </div>
+      <div class="work-result">
+        <span class="work-result-val">43K+</span>
+        <span class="work-result-label">New Followers</span>
+      </div>
+      <span class="work-arrow-icon">↗</span>
+    </div>
+    <div class="work-item">
+      <span class="work-num">04</span>
+      <div class="work-info">
+        <h3>Email Marketing Funnel — EdTech</h3>
+        <p>Designed automated email sequences converting cold leads into paying students with high open rates.</p>
+        <div class="work-tags">
+          <span class="work-tag">Email</span>
+          <span class="work-tag">Automation</span>
+          <span class="work-tag">EdTech</span>
+        </div>
+      </div>
+      <div class="work-result">
+        <span class="work-result-val">38%</span>
+        <span class="work-result-label">Open Rate</span>
+      </div>
+      <span class="work-arrow-icon">↗</span>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <h2>Ready to grow your brand <em>together?</em></h2>
+      <p>Whether you need a full digital marketing strategy or help with a specific campaign — I'm here. Let's talk about your goals.</p>
+      <div class="contact-links">
+        <a href="mailto:sujan@example.com" class="contact-link">
+          <span class="contact-link-icon">✉</span>
+          sujan@example.com
+        </a>
+        <a href="#" class="contact-link">
+          <span class="contact-link-icon">in</span>
+          linkedin.com/in/sujandebnath
+        </a>
+        <a href="#" class="contact-link">
+          <span class="contact-link-icon">fb</span>
+          facebook.com/sujandebnath
+        </a>
+        <a href="https://wa.me/8801XXXXXXXXX" class="contact-link">
+          <span class="contact-link-icon">☎</span>
+          WhatsApp Me
+        </a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input class="form-input" type="text" placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="john@company.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">What do you need?</label>
+        <textarea class="form-textarea" placeholder="Tell me about your project or marketing goals..."></textarea>
+      </div>
+      <button class="form-btn">Send Message →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <span>© 2026 Sujan Debnath. All rights reserved.</span>
+  <div class="footer-right">
+    <span>Digital Marketing Expert · Bangladesh</span>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.transform = `translate(${mx-5}px,${my-5}px)`; });
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.transform = `translate(${rx}px,${ry}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a,button,.work-item,.service-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform += ' scale(2)'; ring.style.width = '56px'; ring.style.height = '56px'; });
+    el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Form submit feedback
+  document.querySelector('.form-btn').addEventListener('click', function() {
+    this.textContent = 'Message Sent! ✓';
+    this.style.background = '#6dbf8a';
+    setTimeout(() => { this.textContent = 'Send Message →'; this.style.background = ''; }, 3000);
+  });
+</script>
+</body>
+</html>
